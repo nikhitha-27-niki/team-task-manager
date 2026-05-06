@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>viewTasks</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<center>
+<h2>Task List</h2>
+<table border="1">
+
+<tr>
+    <th>Title</th>
+    <th>Status</th>
+    <th>Project</th>
+    <th>Assigned To</th>
+
+    <th th:if="${user.role == 'MEMBER'}">Action</th>
+</tr>
+
+<tr th:each="t : ${tasks}">
+
+    <td th:text="${t.title}"></td>
+
+    <td th:text="${t.status}"></td>
+
+    <td th:text="${t.project != null ? t.project.projectName : 'No Project'}"></td>
+
+    <td th:text="${t.assignedTo != null ? t.assignedTo.name : 'No User'}"></td>
+
+    <td th:if="${user.role == 'MEMBER'}">
+
+        <a th:if="${t.status == 'PENDING'}"
+           th:href="@{/updateStatus(id=${t.id})}">
+           Mark Done
+        </a>
+
+    </td>
+
+</tr>
+
+</table>
+
+<br>
+<a href="/dashboard">Back</a>
+
+</body>
+</center>
+</html>
